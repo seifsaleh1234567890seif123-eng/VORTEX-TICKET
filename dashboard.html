@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - VORTEX TICKET</title>
+    <link rel="stylesheet" href="static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-brand">
+                <div class="vortex-logo logo-small">
+                    <div class="ring"></div>
+                    <div class="ring"></div>
+                    <div class="ring"></div>
+                    <span class="vortex-v">V</span>
+                </div>
+                <span>VORTEX TICKET</span>
+            </div>
+            <div class="sidebar-user">
+                <div class="user-avatar" id="userAvatar">S</div>
+                <div class="user-info">
+                    <div class="user-name" id="userName">Seif</div>
+                    <div class="user-welcome" data-i18n="welcome_msg">مرحباً بك</div>
+                </div>
+            </div>
+        </div>
+        <ul class="sidebar-menu">
+            <li>
+                <a href="#" class="active" id="menuMatches" onclick="showSection('matches')">
+                    <i class="fas fa-trophy"></i>
+                    <span data-i18n="menu_matches">تذاكر الماتشات</span>
+                </a>
+            </li>
+            <li>
+                <a href="#" id="menuConcerts" onclick="showSection('concerts')">
+                    <i class="fas fa-music"></i>
+                    <span data-i18n="menu_concerts">تذاكر الحفلات</span>
+                </a>
+            </li>
+            <li>
+                <a href="#" onclick="toggleTheme()">
+                    <i class="fas fa-sun" id="themeIcon"></i>
+                    <span data-i18n="menu_theme">الوضع الفاتح</span>
+                </a>
+            </li>
+            <li>
+                <a href="#" onclick="toggleLanguage()">
+                    <i class="fas fa-globe"></i>
+                    <span id="menuLang" data-i18n="menu_lang">English</span>
+                </a>
+            </li>
+            <li>
+                <a href="#" onclick="showAccountModal()">
+                    <i class="fas fa-user"></i>
+                    <span data-i18n="menu_account">معلومات الحساب</span>
+                </a>
+            </li>
+            <li style="margin-top: auto;">
+                <a href="#" class="logout" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span data-i18n="menu_logout">تسجيل الخروج</span>
+                </a>
+            </li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="content-header" style="display: flex; justify-content: space-between; align-items: flex-start;">
+            <div style="display: flex; align-items: center; gap: 12px;">
+                <div id="headerAvatar" style="width: 44px; height: 44px; border-radius: 50%; background: var(--green-primary); display: flex; align-items: center; justify-content: center; font-weight: 700; color: white; font-size: 1.2rem; overflow: hidden;">S</div>
+                <div>
+                    <h1><span data-i18n="hello">مرحباً،</span> <span id="headerName">Seif</span></h1>
+                    <p data-i18n="book_tickets">احجز تذاكرك للماتشات والحفلات</p>
+                </div>
+            </div>
+            <div style="display: flex; gap: 8px;">
+                <button class="toggle-btn" id="btnMatches" onclick="showSection('matches')">
+                    <i class="fas fa-trophy"></i> <span data-i18n="btn_matches">الماتشات</span>
+                </button>
+                <button class="toggle-btn" id="btnConcerts" onclick="showSection('concerts')">
+                    <i class="fas fa-music"></i> <span data-i18n="btn_concerts">الحفلات</span>
+                </button>
+            </div>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+            <h2 style="font-size: 1.3rem;" id="sectionTitle">
+                <i class="fas fa-trophy" style="color: var(--green-primary); margin-left: 8px;"></i>
+                <span data-i18n="title_matches">تذاكر الماتشات</span>
+            </h2>
+        </div>
+
+        <div class="events-grid" id="matchesGrid"></div>
+        <div class="events-grid" id="concertsGrid" style="display: none;"></div>
+    </main>
+
+    <!-- Booking Modal -->
+    <div class="modal-overlay" id="bookingModal">
+        <div class="modal-content">
+            <div class="modal-icon">
+                <i class="fas fa-ticket-alt"></i>
+            </div>
+            <h3 class="modal-title" data-i18n="confirm_booking">تأكيد الحجز</h3>
+            <p class="modal-text" id="bookingText"></p>
+            <div class="button-group">
+                <button class="btn btn-gray" onclick="closeBookingModal()" data-i18n="btn_cancel">إلغاء</button>
+                <button class="btn btn-green" onclick="confirmBooking()">
+                    <i class="fas fa-check"></i>
+                    <span data-i18n="btn_confirm">تأكيد الحجز</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Account Info Modal -->
+    <div class="modal-overlay account-modal" id="accountModal">
+        <div class="modal-content">
+            <button onclick="closeAccountModal()" style="position: absolute; top: 16px; left: 16px; background: none; border: none; color: var(--text-gray); cursor: pointer; font-size: 1.2rem;">
+                <i class="fas fa-times"></i>
+            </button>
+            <h3 class="modal-title" data-i18n="account_info">معلومات حسابك</h3>
+            <div class="account-info-list" id="accountInfoList"></div>
+            <button class="btn btn-green btn-block" onclick="closeAccountModal()" data-i18n="btn_ok">حسناً</button>
+        </div>
+    </div>
+
+    <script>
+        const translations = {
+            ar: {
+                welcome_msg: "مرحباً بك",
+                menu_matches: "تذاكر الماتشات",
+                menu_concerts: "تذاكر الحفلات",
+                menu_theme: "الوضع الفاتح",
+                menu_lang: "English",
+                menu_account: "معلومات الحساب",
+                menu_logout: "تسجيل الخروج",
+                hello: "مرحباً،",
+                book_tickets: "احجز تذاكرك للماتشات والحفلات",
+                btn_matches: "الماتشات",
+                btn_concerts: "الحفلات",
+                title_matches: "تذاكر الماتشات",
+                title_concerts: "تذاكر الحفلات",
+                confirm_booking: "تأكيد الحجز",
+                btn_cancel: "إلغاء",
+                btn_confirm: "تأكيد الحجز",
+                account_info: "معلومات حسابك",
+                btn_ok: "حسناً",
+                book_now: "احجز الآن",
+                currency: "جنيه",
+                toast_booked: "تم حجز التذكرة بنجاح!",
+                toast_theme_light: "تم تفعيل الوضع الفاتح",
+                toast_theme_dark: "تم تفعيل الوضع الداكن",
+                lbl_name: "الاسم",
+                lbl_age: "السن",
+                lbl_team: "الفريق",
+                lbl_events: "الأنشطة",
+                lbl_email: "البريد الإلكتروني",
+                not_set: "غير محدد",
+                lang_label: "English"
+            },
+            en: {
+                welcome_msg: "Welcome",
+                menu_matches: "Match Tickets",
+                menu_concerts: "Concert Tickets",
+                menu_theme: "Light Mode",
+                menu_lang: "العربية",
+                menu_account: "Account Info",
+                menu_logout: "Logout",
+                hello: "Hello,",
+                book_tickets: "Book your match and concert tickets",
+                btn_matches: "Matches",
+                btn_concerts: "Concerts",
+                title_matches: "Match Tickets",
+                title_concerts: "Concert Tickets",
+                confirm_booking: "Confirm Booking",
+                btn_cancel: "Cancel",
+                btn_confirm: "Confirm Booking",
+                account_info: "Account Information",
+                btn_ok: "OK",
+                book_now: "Book Now",
+                currency: "EGP",
+                toast_booked: "Ticket booked successfully!",
+                toast_theme_light: "Light mode activated",
+                toast_theme_dark: "Dark mode activated",
+                lbl_name: "Name",
+                lbl_age: "Age",
+                lbl_team: "Team",
+                lbl_events: "Activities",
+                lbl_email: "Email",
+                not_set: "Not set",
+                lang_label: "العربية"
+            }
+        };
+
+        let currentLang = 'ar';
+        let currentSection = 'matches';
+        let selectedEvent = null;
+        let matchesData = [];
+        let concertsData = [];
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            document.documentElement.lang = currentLang;
+            document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+            sessionStorage.setItem('vortex_lang', currentLang);
+            applyLanguage();
+            updateDynamicText();
+        }
+
+        function applyLanguage() {
+            const t = translations[currentLang];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (t[key]) el.textContent = t[key];
+            });
+            document.getElementById('menuLang').textContent = t.menu_lang;
+        }
+
+        function updateDynamicText() {
+            const t = translations[currentLang];
+            const titleEl = document.getElementById('sectionTitle');
+            if (currentSection === 'matches') {
+                titleEl.innerHTML = `<i class="fas fa-trophy" style="color: var(--green-primary); margin-left: 8px;"></i> ${t.title_matches}`;
+            } else {
+                titleEl.innerHTML = `<i class="fas fa-music" style="color: var(--green-primary); margin-left: 8px;"></i> ${t.title_concerts}`;
+            }
+            renderMatches();
+            renderConcerts();
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle('light-mode');
+            const isLight = document.body.classList.contains('light-mode');
+            sessionStorage.setItem('vortex_theme', isLight ? 'light' : 'dark');
+            const icon = document.getElementById('themeIcon');
+            icon.className = isLight ? 'fas fa-moon' : 'fas fa-sun';
+            showToast(isLight ? translations[currentLang].toast_theme_light : translations[currentLang].toast_theme_dark, 'success');
+        }
+
+        function applySavedPreferences() {
+            const savedLang = sessionStorage.getItem('vortex_lang');
+            if (savedLang && savedLang !== currentLang) {
+                currentLang = savedLang;
+                document.documentElement.lang = currentLang;
+                document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+                applyLanguage();
+            }
+            const savedTheme = sessionStorage.getItem('vortex_theme');
+            if (savedTheme === 'light') {
+                document.body.classList.add('light-mode');
+                document.getElementById('themeIcon').className = 'fas fa-moon';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            applySavedPreferences();
+            loadUserData();
+            loadMatches();
+            loadConcerts();
+            applyEventTypePreference();
+        });
+
+        function applyEventTypePreference() {
+            const saved = sessionStorage.getItem('vortex_user');
+            const userData = saved ? JSON.parse(saved) : {};
+            const eventType = userData.eventType;
+
+            const btnMatches = document.getElementById('btnMatches');
+            const btnConcerts = document.getElementById('btnConcerts');
+            const menuMatches = document.getElementById('menuMatches');
+            const menuConcerts = document.getElementById('menuConcerts');
+            const matchesGrid = document.getElementById('matchesGrid');
+            const concertsGrid = document.getElementById('concertsGrid');
+
+            if (eventType === 'ماتشات فقط') {
+                matchesGrid.style.display = 'grid';
+                concertsGrid.style.display = 'none';
+                btnMatches.style.display = 'none';
+                btnConcerts.style.display = 'none';
+                menuMatches.style.display = 'flex';
+                menuConcerts.style.display = 'none';
+                menuMatches.classList.add('active');
+                document.getElementById('sectionTitle').innerHTML = `<i class="fas fa-trophy" style="color: var(--green-primary); margin-left: 8px;"></i> ${translations[currentLang].title_matches}`;
+                currentSection = 'matches';
+            } else if (eventType === 'حفلات فقط') {
+                matchesGrid.style.display = 'none';
+                concertsGrid.style.display = 'grid';
+                btnMatches.style.display = 'none';
+                btnConcerts.style.display = 'none';
+                menuMatches.style.display = 'none';
+                menuConcerts.style.display = 'flex';
+                menuConcerts.classList.add('active');
+                document.getElementById('sectionTitle').innerHTML = `<i class="fas fa-music" style="color: var(--green-primary); margin-left: 8px;"></i> ${translations[currentLang].title_concerts}`;
+                currentSection = 'concerts';
+            } else {
+                matchesGrid.style.display = 'grid';
+                concertsGrid.style.display = 'none';
+                btnMatches.classList.add('active');
+                btnConcerts.classList.remove('active');
+                menuMatches.classList.add('active');
+                menuConcerts.classList.remove('active');
+                document.getElementById('sectionTitle').innerHTML = `<i class="fas fa-trophy" style="color: var(--green-primary); margin-left: 8px;"></i> ${translations[currentLang].title_matches}`;
+                currentSection = 'matches';
+            }
+        }
+
+        function loadUserData() {
+            const saved = sessionStorage.getItem('vortex_user');
+            let userData = saved ? JSON.parse(saved) : {};
+            fetch('api/user')
+                .then(r => r.json())
+                .then(data => {
+                    if (data && data.name) {
+                        userData = { ...userData, ...data };
+                        updateUserUI(userData);
+                    }
+                })
+                .catch(() => updateUserUI(userData));
+            updateUserUI(userData);
+        }
+
+        function updateUserUI(userData) {
+            const name = userData.name || 'Seif';
+            document.getElementById('userName').textContent = name;
+            document.getElementById('headerName').textContent = name;
+            const avatarEl = document.getElementById('userAvatar');
+            const headerAvatarEl = document.getElementById('headerAvatar');
+            if (userData.photo) {
+                const imgHtml = `<img src="${userData.photo}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`;
+                avatarEl.innerHTML = imgHtml;
+                headerAvatarEl.innerHTML = imgHtml;
+            } else {
+                const initial = name.charAt(0).toUpperCase();
+                avatarEl.textContent = initial;
+                headerAvatarEl.textContent = initial;
+            }
+        }
+
+        function loadMatches() {
+            fetch('api/matches')
+                .then(r => r.json())
+                .then(data => { matchesData = data; renderMatches(); })
+                .catch(() => {
+                    matchesData = [
+                        { id: 1, team1: 'بيراميدز', team2: 'المصري', team1_logo: 'ب', team2_logo: 'م', date: '2026-02-18', time: '19:00', stadium: 'ستاد 30 يونيو', price: 300 },
+                        { id: 2, team1: 'الأهلي', team2: 'الزمالك', team1_logo: 'أ', team2_logo: 'ز', date: '2026-02-15', time: '21:00', stadium: 'ستاد القاهرة', price: 500 },
+                        { id: 3, team1: 'الأهلي', team2: 'بيراميدز', team1_logo: 'أ', team2_logo: 'ب', date: '2026-02-25', time: '20:00', stadium: 'ستاد القاهرة', price: 600 },
+                        { id: 4, team1: 'الإسماعيلي', team2: 'سموحة', team1_logo: 'إ', team2_logo: 'س', date: '2026-02-20', time: '17:00', stadium: 'ستاد الإسماعيلية', price: 200 }
+                    ];
+                    renderMatches();
+                });
+        }
+
+        function loadConcerts() {
+            fetch('api/concerts')
+                .then(r => r.json())
+                .then(data => { concertsData = data; renderConcerts(); })
+                .catch(() => {
+                    concertsData = [
+                        { id: 1, artist: 'عمرو دياب', date: '2026-02-25', time: '21:00', venue: 'المنطقة سي', price: 1500 },
+                        { id: 2, artist: 'تامر حسني', date: '2026-03-01', time: '20:00', venue: 'العلمين الجديدة', price: 1200 },
+                        { id: 3, artist: 'شيرين', date: '2026-03-15', time: '22:00', venue: 'دار الأوبرا', price: 1000 },
+                        { id: 4, artist: 'محمد حماقي', date: '2026-03-10', time: '21:30', venue: 'ستاد القاهرة', price: 800 }
+                    ];
+                    renderConcerts();
+                });
+        }
+
+        function renderMatches() {
+            const grid = document.getElementById('matchesGrid');
+            const t = translations[currentLang];
+            grid.innerHTML = matchesData.map(match => `
+                <div class="match-card">
+                    <div class="match-teams">
+                        <div class="team">
+                            <div class="team-logo">${match.team1_logo || match.team1.charAt(0)}</div>
+                            <div class="team-name">${match.team1}</div>
+                        </div>
+                        <div class="vs-text">VS</div>
+                        <div class="team">
+                            <div class="team-logo">${match.team2_logo || match.team2.charAt(0)}</div>
+                            <div class="team-name">${match.team2}</div>
+                        </div>
+                    </div>
+                    <div class="match-details">
+                        <div class="match-meta">
+                            <div class="match-meta-item">
+                                <i class="fas fa-clock"></i>
+                                <span>${match.time}</span>
+                                <i class="fas fa-calendar" style="margin-right: 12px;"></i>
+                                <span>${match.date}</span>
+                            </div>
+                            <div class="match-meta-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>${match.stadium}</span>
+                            </div>
+                        </div>
+                        <div class="match-footer">
+                            <button class="btn btn-green btn-sm" onclick="openBookingModal('match', ${match.id}, '${match.team1} VS ${match.team2}', ${match.price})">
+                                ${t.book_now}
+                            </button>
+                            <div class="match-price">
+                                ${match.price} ${t.currency}
+                                <i class="fas fa-ticket-alt" style="margin-right: 4px;"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderConcerts() {
+            const grid = document.getElementById('concertsGrid');
+            const t = translations[currentLang];
+            const concertImages = {
+                'عمرو دياب': 'https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=400&h=200&fit=crop',
+                'تامر حسني': 'https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?w=400&h=200&fit=crop',
+                'شيرين': 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=400&h=200&fit=crop',
+                'محمد حماقي': 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=400&h=200&fit=crop'
+            };
+
+            grid.innerHTML = concertsData.map(concert => `
+                <div class="concert-card">
+                    <img src="${concertImages[concert.artist] || 'https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=400&h=200&fit=crop'}"
+                         alt="${concert.artist}" class="concert-image"
+                         onerror="this.src='https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=400&h=200&fit=crop'">
+                    <div class="concert-info">
+                        <h3 class="concert-artist">${concert.artist}</h3>
+                        <div class="concert-meta">
+                            <div class="match-meta-item">
+                                <i class="fas fa-clock"></i>
+                                <span>${concert.time}</span>
+                                <i class="fas fa-calendar" style="margin-right: 12px;"></i>
+                                <span>${concert.date}</span>
+                            </div>
+                            <div class="match-meta-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>${concert.venue}</span>
+                            </div>
+                        </div>
+                        <div class="match-footer">
+                            <button class="btn btn-green btn-sm" onclick="openBookingModal('concert', ${concert.id}, '${concert.artist}', ${concert.price})">
+                                ${t.book_now}
+                            </button>
+                            <div class="concert-price">
+                                ${concert.price} ${t.currency}
+                                <i class="fas fa-ticket-alt" style="margin-right: 4px;"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function showSection(section) {
+            currentSection = section;
+            document.getElementById('btnMatches').classList.toggle('active', section === 'matches');
+            document.getElementById('btnConcerts').classList.toggle('active', section === 'concerts');
+            document.getElementById('menuMatches').classList.toggle('active', section === 'matches');
+            document.getElementById('menuConcerts').classList.toggle('active', section === 'concerts');
+            document.getElementById('matchesGrid').style.display = section === 'matches' ? 'grid' : 'none';
+            document.getElementById('concertsGrid').style.display = section === 'concerts' ? 'grid' : 'none';
+            updateDynamicText();
+        }
+
+        function openBookingModal(type, id, name, price) {
+            selectedEvent = { type, id, name, price };
+            const t = translations[currentLang];
+            document.getElementById('bookingText').textContent = `${t.confirm_booking} ${name} - ${price} ${t.currency}?`;
+            document.getElementById('bookingModal').classList.add('active');
+        }
+
+        function closeBookingModal() {
+            document.getElementById('bookingModal').classList.remove('active');
+            selectedEvent = null;
+        }
+
+        function confirmBooking() {
+            if (!selectedEvent) return;
+            fetch('api/book', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    event_id: selectedEvent.id,
+                    event_type: selectedEvent.type,
+                    event_name: selectedEvent.name,
+                    price: selectedEvent.price
+                })
+            })
+            .then(r => r.json())
+            .then(data => {
+                showToast(translations[currentLang].toast_booked, 'success');
+                closeBookingModal();
+            })
+            .catch(() => {
+                showToast(translations[currentLang].toast_booked, 'success');
+                closeBookingModal();
+            });
+        }
+
+        function showAccountModal() {
+            const saved = sessionStorage.getItem('vortex_user');
+            const userData = saved ? JSON.parse(saved) : {};
+            const t = translations[currentLang];
+
+            const infoList = document.getElementById('accountInfoList');
+            infoList.innerHTML = `
+                <div class="account-info-item">
+                    <span class="account-info-label">${t.lbl_name}</span>
+                    <span class="account-info-value">${userData.name || t.not_set}</span>
+                </div>
+                <div class="account-info-item">
+                    <span class="account-info-label">${t.lbl_age}</span>
+                    <span class="account-info-value">${userData.age || t.not_set}</span>
+                </div>
+                <div class="account-info-item">
+                    <span class="account-info-label">${t.lbl_team}</span>
+                    <span class="account-info-value">${userData.favoriteTeam || t.not_set}</span>
+                </div>
+                <div class="account-info-item">
+                    <span class="account-info-label">${t.lbl_events}</span>
+                    <span class="account-info-value">${userData.eventType || t.not_set}</span>
+                </div>
+                <div class="account-info-item">
+                    <span class="account-info-label">${t.lbl_email}</span>
+                    <span class="account-info-value">${userData.email || t.not_set}</span>
+                </div>
+            `;
+            document.getElementById('accountModal').classList.add('active');
+        }
+
+        function closeAccountModal() {
+            document.getElementById('accountModal').classList.remove('active');
+        }
+
+        function logout() {
+            fetch('api/logout', { method: 'POST' })
+                .finally(() => {
+                    sessionStorage.removeItem('vortex_user');
+                    window.location.href = 'index.html';
+                });
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+                <span>${message}</span>
+            `;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.classList.add('show'), 10);
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 400);
+            }, 3000);
+        }
+
+        document.getElementById('bookingModal').addEventListener('click', function(e) {
+            if (e.target === this) closeBookingModal();
+        });
+        document.getElementById('accountModal').addEventListener('click', function(e) {
+            if (e.target === this) closeAccountModal();
+        });
+    </script>
+</body>
+</html>
+

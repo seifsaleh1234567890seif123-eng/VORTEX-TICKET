@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل البيانات - VORTEX TICKET</title>
+    <link rel="stylesheet" href="static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <!-- Floating Controls -->
+    <div class="floating-controls">
+        <button class="theme-toggle" onclick="toggleTheme()" title="تبديل الوضع">
+            <i class="fas fa-sun" id="themeIcon"></i>
+        </button>
+        <button class="lang-toggle" onclick="toggleLanguage()">
+            <i class="fas fa-globe"></i>
+            <span id="langLabel">English</span>
+        </button>
+    </div>
+
+    <!-- Logo -->
+    <div style="position: absolute; top: 20px; right: 20px;">
+        <div class="vortex-logo logo-small">
+            <div class="ring"></div>
+            <div class="ring"></div>
+            <div class="ring"></div>
+            <span class="vortex-v">V</span>
+        </div>
+    </div>
+
+    <div class="centered-page">
+        <div class="container">
+            <!-- Header -->
+            <div style="text-align: center; margin-bottom: 28px;">
+                <h1 style="font-size: 2rem; font-weight: 800; margin-bottom: 4px;" data-i18n="reg_title">تسجيل البيانات</h1>
+                <p style="color: var(--text-gray);" data-i18n="reg_subtitle">أدخل بياناتك الشخصية للمتابعة</p>
+            </div>
+
+            <!-- Form Grid -->
+            <div class="form-grid">
+                <!-- Card Preview -->
+                <div class="card-preview-wrapper">
+                    <div style="text-align: center; margin-bottom: 12px; font-weight: 600; color: var(--text-gray);" data-i18n="preview_title">
+                        معاينة الكارت
+                    </div>
+                    <div class="card-preview">
+                        <div class="avatar" id="previewAvatar">
+                            <i class="fas fa-user" style="font-size: 2rem;"></i>
+                        </div>
+                        <div class="preview-name" id="previewName" data-i18n-default="الاسم">الاسم</div>
+                        <div class="preview-age" id="previewAge" data-i18n-default="العمر">العمر</div>
+                        <div class="preview-email" id="previewEmail" data-i18n-default="البريد الإلكتروني">البريد الإلكتروني</div>
+                        <div class="new-member-badge">
+                            <i class="fas fa-plus-circle"></i>
+                            <span data-i18n="new_member">عضو جديد</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Personal Info Form -->
+                <div>
+                    <div style="text-align: center; margin-bottom: 16px; font-weight: 600; color: var(--text-gray);" data-i18n="personal_info">
+                        البيانات الشخصية
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label">
+                            <i class="fas fa-user" style="margin-left: 6px;"></i>
+                            <span data-i18n="lbl_name">الاسم الكامل</span>
+                        </label>
+                        <input type="text" class="input-field" id="fullName" data-i18n-placeholder="ph_name" placeholder="أدخل اسمك"
+                               oninput="updatePreview()">
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label">
+                            <i class="fas fa-calendar" style="margin-left: 6px;"></i>
+                            <span data-i18n="lbl_age">العمر</span>
+                        </label>
+                        <input type="number" class="input-field" id="age" data-i18n-placeholder="ph_age" placeholder="العمر"
+                               oninput="updatePreview()">
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label">
+                            <i class="fas fa-envelope" style="margin-left: 6px;"></i>
+                            <span data-i18n="lbl_email">البريد الإلكتروني</span>
+                        </label>
+                        <input type="email" class="input-field" id="email" placeholder="example@email.com"
+                               oninput="updatePreview()">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Buttons -->
+            <div class="button-group" style="max-width: 400px; margin: 24px auto 0;">
+                <button class="btn btn-green" style="flex: 1;" onclick="goNext()">
+                    <i class="fas fa-chevron-right"></i>
+                    <span data-i18n="btn_next">التالي</span>
+                </button>
+                <a href="index.html" class="btn btn-gray" style="flex: 1;">
+                    <span data-i18n="btn_back">السابق</span>
+                    <i class="fas fa-chevron-left"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const translations = {
+            ar: {
+                reg_title: "تسجيل البيانات",
+                reg_subtitle: "أدخل بياناتك الشخصية للمتابعة",
+                preview_title: "معاينة الكارت",
+                new_member: "عضو جديد",
+                personal_info: "البيانات الشخصية",
+                lbl_name: "الاسم الكامل",
+                ph_name: "أدخل اسمك",
+                lbl_age: "العمر",
+                ph_age: "العمر",
+                lbl_email: "البريد الإلكتروني",
+                btn_next: "التالي",
+                btn_back: "السابق",
+                default_name: "الاسم",
+                default_age: "العمر",
+                default_email: "البريد الإلكتروني",
+                age_suffix: " سنة",
+                err_name: "يرجى إدخال الاسم بالكامل (اسم ثنائي على الأقل)",
+                err_age: "يجب أن يكون العمر 10 سنوات على الأقل",
+                err_email: "يرجى إدخال بريد إلكتروني صحيح",
+                lang_label: "English"
+            },
+            en: {
+                reg_title: "Registration",
+                reg_subtitle: "Enter your personal details to continue",
+                preview_title: "Card Preview",
+                new_member: "New Member",
+                personal_info: "Personal Information",
+                lbl_name: "Full Name",
+                ph_name: "Enter your name",
+                lbl_age: "Age",
+                ph_age: "Age",
+                lbl_email: "Email",
+                btn_next: "Next",
+                btn_back: "Back",
+                default_name: "Name",
+                default_age: "Age",
+                default_email: "Email",
+                age_suffix: " years",
+                err_name: "Please enter your full name (at least two names)",
+                err_age: "Age must be at least 10 years",
+                err_email: "Please enter a valid email",
+                lang_label: "العربية"
+            }
+        };
+
+        let currentLang = 'ar';
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            const html = document.documentElement;
+            html.lang = currentLang;
+            html.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+            sessionStorage.setItem('vortex_lang', currentLang);
+            applyLanguage();
+            updatePreview();
+        }
+
+        function applyLanguage() {
+            const t = translations[currentLang];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (t[key]) el.textContent = t[key];
+            });
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (t[key]) el.placeholder = t[key];
+            });
+            document.getElementById('langLabel').textContent = t.lang_label;
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle('light-mode');
+            const isLight = document.body.classList.contains('light-mode');
+            sessionStorage.setItem('vortex_theme', isLight ? 'light' : 'dark');
+            const icon = document.getElementById('themeIcon');
+            if (icon) icon.className = isLight ? 'fas fa-moon' : 'fas fa-sun';
+        }
+
+        function applySavedPreferences() {
+            const savedLang = sessionStorage.getItem('vortex_lang');
+            if (savedLang && savedLang !== currentLang) {
+                currentLang = savedLang;
+                document.documentElement.lang = currentLang;
+                document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+                applyLanguage();
+            }
+            const savedTheme = sessionStorage.getItem('vortex_theme');
+            if (savedTheme === 'light') {
+                document.body.classList.add('light-mode');
+                const icon = document.getElementById('themeIcon');
+                if (icon) icon.className = 'fas fa-moon';
+            }
+        }
+
+        // Update card preview in real-time
+        function updatePreview() {
+            const t = translations[currentLang];
+            const name = document.getElementById('fullName').value.trim();
+            const age = document.getElementById('age').value;
+            const email = document.getElementById('email').value.trim();
+
+            document.getElementById('previewName').textContent = name || t.default_name;
+            document.getElementById('previewAge').textContent = age ? age + t.age_suffix : t.default_age;
+            document.getElementById('previewEmail').textContent = email || t.default_email;
+
+            // Update avatar with first letter
+            const avatar = document.getElementById('previewAvatar');
+            if (name) {
+                avatar.innerHTML = `<span style="font-size: 2.5rem; font-weight: 700;">${name.charAt(0).toUpperCase()}</span>`;
+            } else {
+                avatar.innerHTML = `<i class="fas fa-user" style="font-size: 2rem;"></i>`;
+            }
+        }
+
+        function goNext() {
+            const t = translations[currentLang];
+            const name = document.getElementById('fullName').value.trim();
+            const age = document.getElementById('age').value;
+            const email = document.getElementById('email').value.trim();
+
+            if (!name || name.split(' ').filter(w => w.length > 0).length < 2) {
+                showToast(t.err_name, 'error');
+                return;
+            }
+            if (!age || parseInt(age) < 10) {
+                showToast(t.err_age, 'error');
+                return;
+            }
+            if (!email || !email.includes('@')) {
+                showToast(t.err_email, 'error');
+                return;
+            }
+
+            // Save to session storage for next steps
+            const userData = { name, age, email };
+            sessionStorage.setItem('vortex_user', JSON.stringify(userData));
+
+            // Send to server
+            fetch('api/register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(userData)
+            })
+            .then(r => r.json())
+            .then(data => {
+                if (data.success) {
+                    window.location.href = 'upload.html';
+                } else {
+                    showToast(data.message || 'حدث خطأ', 'error');
+                }
+            })
+            .catch(() => {
+                window.location.href = 'upload.html';
+            });
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+                <span>${message}</span>
+            `;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.classList.add('show'), 10);
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 400);
+            }, 3000);
+        }
+
+        // Load saved data if exists
+        document.addEventListener('DOMContentLoaded', () => {
+            applySavedPreferences();
+            const saved = sessionStorage.getItem('vortex_user');
+            if (saved) {
+                const data = JSON.parse(saved);
+                document.getElementById('fullName').value = data.name || '';
+                document.getElementById('age').value = data.age || '';
+                document.getElementById('email').value = data.email || '';
+                updatePreview();
+            }
+        });
+    </script>
+</body>
+</html>
+

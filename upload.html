@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رفع المستندات - VORTEX TICKET</title>
+    <link rel="stylesheet" href="static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <!-- Floating Controls -->
+    <div class="floating-controls">
+        <button class="theme-toggle" onclick="toggleTheme()" title="تبديل الوضع">
+            <i class="fas fa-sun" id="themeIcon"></i>
+        </button>
+        <button class="lang-toggle" onclick="toggleLanguage()">
+            <i class="fas fa-globe"></i>
+            <span id="langLabel">English</span>
+        </button>
+    </div>
+
+    <!-- Logo -->
+    <div style="position: absolute; top: 20px; right: 20px;">
+        <div class="vortex-logo logo-small">
+            <div class="ring"></div>
+            <div class="ring"></div>
+            <div class="ring"></div>
+            <span class="vortex-v">V</span>
+        </div>
+    </div>
+
+    <div class="centered-page">
+        <div class="container">
+            <!-- Header -->
+            <div style="text-align: center; margin-bottom: 28px;">
+                <h1 style="font-size: 2rem; font-weight: 800; margin-bottom: 4px;" data-i18n="upload_title">رفع المستندات</h1>
+                <p style="color: var(--text-gray);" data-i18n="upload_subtitle">ارفع صورتك الشخصية وصورة البطاقة أو شهادة الميلاد</p>
+            </div>
+
+            <!-- Main Grid -->
+            <div class="form-grid">
+                <!-- Card Preview -->
+                <div class="card-preview-wrapper">
+                    <div style="text-align: center; margin-bottom: 12px; font-weight: 600; color: var(--text-gray);" data-i18n="preview_title">
+                        معاينة الكارت
+                    </div>
+                    <div class="card" style="padding: 16px;">
+                        <div id="miniCard" style="background: linear-gradient(135deg, #22c55e, #16a34a); border-radius: 16px; padding: 24px; text-align: center; color: white;">
+                            <div class="avatar" id="miniAvatar" style="width: 60px; height: 60px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; font-size: 1.5rem; font-weight: 700; overflow: hidden;">
+                                <span id="miniInitial">S</span>
+                            </div>
+                            <div id="miniName" style="font-weight: 700; margin-bottom: 4px;">Seif</div>
+                            <div id="miniAge" style="font-size: 0.85rem; opacity: 0.9; margin-bottom: 4px;">17 سنة</div>
+                            <div id="miniEmail" style="font-size: 0.75rem; opacity: 0.85; word-break: break-all;">seif@email.com</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upload Forms -->
+                <div>
+                    <!-- Photo Upload -->
+                    <div class="input-group">
+                        <label class="input-label">
+                            <i class="fas fa-user" style="margin-left: 6px;"></i>
+                            <span data-i18n="lbl_photo">الصورة الشخصية</span>
+                        </label>
+                        <div class="upload-area" onclick="document.getElementById('photoInput').click()">
+                            <div class="upload-icon">
+                                <i class="fas fa-upload"></i>
+                            </div>
+                            <p data-i18n="upload_click">اضغط للرفع</p>
+                            <input type="file" id="photoInput" accept="image/*" style="display: none;" onchange="handlePhotoUpload(this)">
+                            <img id="photoPreview" class="upload-preview" style="display: none;">
+                        </div>
+                        <p id="photoName" style="font-size: 0.8rem; color: var(--green-primary); margin-top: 8px; display: none;">
+                            <i class="fas fa-check-circle"></i> <span data-i18n="uploaded">تم الرفع</span>
+                        </p>
+                    </div>
+
+                    <!-- ID Card Upload -->
+                    <div class="input-group">
+                        <label class="input-label">
+                            <i class="fas fa-id-card" style="margin-left: 6px;"></i>
+                            <span data-i18n="lbl_id">البطاقة / شهادة الميلاد</span>
+                        </label>
+                        <div class="upload-area" onclick="document.getElementById('idInput').click()">
+                            <div class="upload-icon">
+                                <i class="fas fa-upload"></i>
+                            </div>
+                            <p data-i18n="upload_click">اضغط للرفع</p>
+                            <input type="file" id="idInput" accept="image/*" style="display: none;" onchange="handleIdUpload(this)">
+                            <img id="idPreview" class="upload-preview" style="display: none;">
+                        </div>
+                        <p id="idName" style="font-size: 0.8rem; color: var(--green-primary); margin-top: 8px; display: none;">
+                            <i class="fas fa-check-circle"></i> <span data-i18n="uploaded">تم الرفع</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Full Width Section -->
+            <div class="fullwidth-section">
+                <!-- Favorite Team -->
+                <div class="input-group">
+                    <label class="input-label">
+                        <i class="fas fa-futbol" style="margin-left: 6px;"></i>
+                        <span data-i18n="lbl_team">اختر ناديك المفضل</span>
+                    </label>
+                    <select class="select-field" id="favoriteTeam">
+                        <option value="" data-i18n="sel_team">اختر النادي</option>
+                    </select>
+                    <div class="selected-tags" id="teamTag" style="display: none;">
+                        <div class="tag" id="teamTagValue"></div>
+                    </div>
+                </div>
+
+                <!-- Event Types -->
+                <div class="input-group">
+                    <label class="input-label">
+                        <i class="fas fa-sliders-h" style="margin-left: 6px;"></i>
+                        <span data-i18n="lbl_events">اختر نوع الفعاليات</span>
+                    </label>
+                    <div class="event-types" id="eventTypes">
+                        <div class="event-type-item" data-value="ماتشات فقط" onclick="selectEventType(this)">
+                            <div class="event-type-dot"></div>
+                            <span data-i18n="ev_matches">ماتشات فقط</span>
+                        </div>
+                        <div class="event-type-item" data-value="حفلات فقط" onclick="selectEventType(this)">
+                            <div class="event-type-dot"></div>
+                            <span data-i18n="ev_concerts">حفلات فقط</span>
+                        </div>
+                        <div class="event-type-item" data-value="ماتشات وحفلات" onclick="selectEventType(this)">
+                            <div class="event-type-dot"></div>
+                            <span data-i18n="ev_both">ماتشات وحفلات</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Buttons -->
+            <div class="button-group" style="max-width: 400px; margin: 24px auto 0;">
+                <button class="btn btn-green" style="flex: 1;" onclick="goNext()">
+                    <i class="fas fa-chevron-right"></i>
+                    <span data-i18n="btn_next">التالي</span>
+                </button>
+                <a href="register.html" class="btn btn-gray" style="flex: 1;">
+                    <span data-i18n="btn_back">السابق</span>
+                    <i class="fas fa-chevron-left"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const translations = {
+            ar: {
+                upload_title: "رفع المستندات",
+                upload_subtitle: "ارفع صورتك الشخصية وصورة البطاقة أو شهادة الميلاد",
+                preview_title: "معاينة الكارت",
+                lbl_photo: "الصورة الشخصية",
+                lbl_id: "البطاقة / شهادة الميلاد",
+                upload_click: "اضغط للرفع",
+                uploaded: "تم الرفع",
+                lbl_team: "اختر ناديك المفضل",
+                sel_team: "اختر النادي",
+                team_alahly: "الأهلي",
+                team_zamalek: "الزمالك",
+                team_pyramids: "بيراميدز",
+                team_masry: "المصري",
+                team_ittihad: "الاتحاد السكندري",
+                team_smouha: "سموحة",
+                team_enppi: "إنبي",
+                team_arab: "المصريون العرب",
+                team_gouna: "الجونة",
+                team_ceramica: "سيراميكا كليوباترا",
+                team_future: "فيوتشر",
+                team_farco: "فاركو",
+                team_mahalla: "غزل المحلة",
+                lbl_events: "اختر نوع الفعاليات",
+                ev_matches: "ماتشات فقط",
+                ev_concerts: "حفلات فقط",
+                ev_both: "ماتشات وحفلات",
+                btn_next: "التالي",
+                btn_back: "السابق",
+                err_photo: "يرجى رفع الصورة الشخصية",
+                err_id: "يرجى رفع البطاقة أو شهادة الميلاد",
+                err_team: "يرجى اختيار ناديك المفضل",
+                err_event: "يرجى اختيار نوع الفعاليات",
+                age_suffix: " سنة",
+                lang_label: "English"
+            },
+            en: {
+                upload_title: "Upload Documents",
+                upload_subtitle: "Upload your personal photo and ID card or birth certificate",
+                preview_title: "Card Preview",
+                lbl_photo: "Personal Photo",
+                lbl_id: "ID Card / Birth Certificate",
+                upload_click: "Click to Upload",
+                uploaded: "Uploaded",
+                lbl_team: "Choose Your Favorite Team",
+                sel_team: "Select Team",
+                team_alahly: "Al Ahly",
+                team_zamalek: "Zamalek",
+                team_pyramids: "Pyramids",
+                team_masry: "Al Masry",
+                team_ittihad: "Al Ittihad",
+                team_smouha: "Smouha",
+                team_enppi: "ENPPI",
+                team_arab: "Egyptian Arabs",
+                team_gouna: "El Gouna",
+                team_ceramica: "Ceramica Cleopatra",
+                team_future: "Future FC",
+                team_farco: "Farco",
+                team_mahalla: "Ghazl El Mahalla",
+                lbl_events: "Choose Event Types",
+                ev_matches: "Matches Only",
+                ev_concerts: "Concerts Only",
+                ev_both: "Matches & Concerts",
+                btn_next: "Next",
+                btn_back: "Back",
+                err_photo: "Please upload your personal photo",
+                err_id: "Please upload your ID card or birth certificate",
+                err_team: "Please choose your favorite team",
+                err_event: "Please choose event types",
+                age_suffix: " years",
+                lang_label: "العربية"
+            }
+        };
+
+        let currentLang = 'ar';
+        let uploadedPhoto = null;
+        let uploadedId = null;
+        let selectedEventType = null;
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            const html = document.documentElement;
+            html.lang = currentLang;
+            html.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+            sessionStorage.setItem('vortex_lang', currentLang);
+            applyLanguage();
+        }
+
+        const teamKeys = [
+            { key: 'team_alahly', val: 'الأهلي' },
+            { key: 'team_zamalek', val: 'الزمالك' },
+            { key: 'team_pyramids', val: 'بيراميدز' },
+            { key: 'team_masry', val: 'المصري' },
+            { key: 'team_ittihad', val: 'الاتحاد السكندري' },
+            { key: 'team_smouha', val: 'سموحة' },
+            { key: 'team_enppi', val: 'إنبي' },
+            { key: 'team_arab', val: 'المصريون العرب' },
+            { key: 'team_gouna', val: 'الجونة' },
+            { key: 'team_ceramica', val: 'سيراميكا كليوباترا' },
+            { key: 'team_future', val: 'فيوتشر' },
+            { key: 'team_farco', val: 'فاركو' },
+            { key: 'team_mahalla', val: 'غزل المحلة' }
+        ];
+
+        function renderTeams() {
+            const t = translations[currentLang];
+            const select = document.getElementById('favoriteTeam');
+            const savedValue = select.value;
+            select.innerHTML = `<option value="">${t.sel_team}</option>`;
+            teamKeys.forEach(team => {
+                const option = document.createElement('option');
+                option.value = team.val;
+                option.textContent = t[team.key];
+                select.appendChild(option);
+            });
+            select.value = savedValue;
+        }
+
+        function applyLanguage() {
+            const t = translations[currentLang];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (t[key]) el.textContent = t[key];
+            });
+            document.getElementById('langLabel').textContent = t.lang_label;
+            renderTeams();
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle('light-mode');
+            const isLight = document.body.classList.contains('light-mode');
+            sessionStorage.setItem('vortex_theme', isLight ? 'light' : 'dark');
+            const icon = document.getElementById('themeIcon');
+            if (icon) icon.className = isLight ? 'fas fa-moon' : 'fas fa-sun';
+        }
+
+        function applySavedPreferences() {
+            const savedLang = sessionStorage.getItem('vortex_lang');
+            if (savedLang && savedLang !== currentLang) {
+                currentLang = savedLang;
+                document.documentElement.lang = currentLang;
+                document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+                applyLanguage();
+            }
+            const savedTheme = sessionStorage.getItem('vortex_theme');
+            if (savedTheme === 'light') {
+                document.body.classList.add('light-mode');
+                const icon = document.getElementById('themeIcon');
+                if (icon) icon.className = 'fas fa-moon';
+            }
+        }
+
+        // Load user data
+        document.addEventListener('DOMContentLoaded', () => {
+            applySavedPreferences();
+            renderTeams();
+            const saved = sessionStorage.getItem('vortex_user');
+            if (saved) {
+                const data = JSON.parse(saved);
+                const t = translations[currentLang];
+                document.getElementById('miniName').textContent = data.name || t.default_name || 'Name';
+                document.getElementById('miniAge').textContent = data.age ? data.age + t.age_suffix : t.default_age || 'Age';
+                document.getElementById('miniEmail').textContent = data.email || t.default_email || 'Email';
+
+                if (data.photo) {
+                    document.getElementById('miniAvatar').innerHTML = `<img src="${data.photo}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">`;
+                    document.getElementById('photoPreview').src = data.photo;
+                    document.getElementById('photoPreview').style.display = 'block';
+                    document.getElementById('photoName').style.display = 'block';
+                    uploadedPhoto = true;
+                } else {
+                    document.getElementById('miniInitial').textContent = data.name ? data.name.charAt(0).toUpperCase() : 'S';
+                }
+
+                if (data.id_card) {
+                    document.getElementById('idPreview').src = data.id_card;
+                    document.getElementById('idPreview').style.display = 'block';
+                    document.getElementById('idName').style.display = 'block';
+                    uploadedId = true;
+                }
+
+                if (data.favoriteTeam) {
+                    document.getElementById('favoriteTeam').value = data.favoriteTeam;
+                    showTeamTag(data.favoriteTeam);
+                }
+                if (data.eventType) {
+                    document.querySelectorAll('.event-type-item').forEach(item => {
+                        if (item.dataset.value === data.eventType) {
+                            selectEventType(item);
+                        }
+                    });
+                }
+            }
+        });
+
+        function handlePhotoUpload(input) {
+            if (input.files && input.files[0]) {
+                const file = input.files[0];
+                uploadedPhoto = file;
+
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const preview = document.getElementById('photoPreview');
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                    document.getElementById('photoName').style.display = 'block';
+
+                    const miniAvatar = document.getElementById('miniAvatar');
+                    miniAvatar.innerHTML = `<img src="${e.target.result}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">`;
+
+                    const formData = new FormData();
+                    formData.append('file', file);
+                    fetch('api/upload-image', {
+                        method: 'POST',
+                        body: formData
+                    })
+                    .then(r => r.json())
+                    .then(data => {
+                        if (data.success) {
+                            const userData = JSON.parse(sessionStorage.getItem('vortex_user') || '{}');
+                            userData.photo = data.url;
+                            sessionStorage.setItem('vortex_user', JSON.stringify(userData));
+                        }
+                    });
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function handleIdUpload(input) {
+            if (input.files && input.files[0]) {
+                const file = input.files[0];
+                uploadedId = file;
+
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const preview = document.getElementById('idPreview');
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                    document.getElementById('idName').style.display = 'block';
+
+                    const formData = new FormData();
+                    formData.append('file', file);
+                    fetch('api/upload-image', {
+                        method: 'POST',
+                        body: formData
+                    })
+                    .then(r => r.json())
+                    .then(data => {
+                        if (data.success) {
+                            const userData = JSON.parse(sessionStorage.getItem('vortex_user') || '{}');
+                            userData.id_card = data.url;
+                            sessionStorage.setItem('vortex_user', JSON.stringify(userData));
+                        }
+                    });
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function showTeamTag(team) {
+            const tag = document.getElementById('teamTag');
+            const tagValue = document.getElementById('teamTagValue');
+            if (team) {
+                tagValue.innerHTML = `<i class="fas fa-times remove-tag" onclick="clearTeam()"></i> ${team}`;
+                tag.style.display = 'flex';
+            } else {
+                tag.style.display = 'none';
+            }
+        }
+
+        function clearTeam() {
+            document.getElementById('favoriteTeam').value = '';
+            document.getElementById('teamTag').style.display = 'none';
+        }
+
+        document.getElementById('favoriteTeam').addEventListener('change', function() {
+            showTeamTag(this.value);
+        });
+
+        function selectEventType(element) {
+            document.querySelectorAll('.event-type-item').forEach(item => {
+                item.classList.remove('selected');
+            });
+            element.classList.add('selected');
+            selectedEventType = element.dataset.value;
+        }
+
+        function goNext() {
+            const t = translations[currentLang];
+            const favoriteTeam = document.getElementById('favoriteTeam').value;
+
+            if (!uploadedPhoto) {
+                showToast(t.err_photo, 'error');
+                return;
+            }
+            if (!uploadedId) {
+                showToast(t.err_id, 'error');
+                return;
+            }
+            if (!favoriteTeam) {
+                showToast(t.err_team, 'error');
+                return;
+            }
+            if (!selectedEventType) {
+                showToast(t.err_event, 'error');
+                return;
+            }
+
+            const userData = JSON.parse(sessionStorage.getItem('vortex_user') || '{}');
+            userData.favoriteTeam = favoriteTeam;
+            userData.eventType = selectedEventType;
+            sessionStorage.setItem('vortex_user', JSON.stringify(userData));
+
+            fetch('api/update-user', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    favorite_team: favoriteTeam,
+                    event_type: selectedEventType,
+                    photo: userData.photo || '',
+                    id_card: userData.id_card || ''
+                })
+            }).finally(() => {
+                window.location.href = 'password.html';
+            });
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+                <span>${message}</span>
+            `;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.classList.add('show'), 10);
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 400);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VORTEX TICKET</title>
+    <link rel="stylesheet" href="static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <!-- Floating Controls -->
+    <div class="floating-controls">
+        <button class="theme-toggle" onclick="toggleTheme()" title="تبديل الوضع">
+            <i class="fas fa-sun" id="themeIcon"></i>
+        </button>
+        <button class="lang-toggle" onclick="toggleLanguage()">
+            <i class="fas fa-globe"></i>
+            <span id="langLabel">English</span>
+        </button>
+    </div>
+
+    <div class="centered-page">
+        <div class="container" style="text-align: center;">
+            <!-- Logo -->
+            <div class="logo-container">
+                <div class="vortex-logo">
+                    <div class="ring"></div>
+                    <div class="ring"></div>
+                    <div class="ring"></div>
+                    <span class="vortex-v">V</span>
+                </div>
+            </div>
+
+            <!-- Title -->
+            <h1 style="font-size: 2.2rem; font-weight: 800; margin-bottom: 12px;" data-i18n="welcome_title">
+                مرحباً بك في VORTEX TICKET
+            </h1>
+
+            <!-- Description -->
+            <p style="color: var(--text-gray); font-size: 1rem; line-height: 1.7; max-width: 500px; margin: 0 auto 28px;" data-i18n="welcome_desc">
+                منصتك الأولى لحضور أهم الماتشات والحفلات في مصر. احجز تذاكرك بسهولة وتابع فريقك المفضل في الدوري المصري الممتاز.
+            </p>
+
+            <!-- Feature Cards -->
+            <div class="features-grid" style="max-width: 600px; margin: 0 auto 28px;">
+                <div class="feature-card">
+                    <div class="feature-icon orange">
+                        <i class="fas fa-ticket-alt"></i>
+                    </div>
+                    <h3 data-i18n="feat_easy">حجز سهل</h3>
+                    <p data-i18n="feat_easy_desc">أحجز تذاكرك بسهولة وأمان من خلال المنصة</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon pink">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <h3 data-i18n="feat_concerts">حفلات مميزة</h3>
+                    <p data-i18n="feat_concerts_desc">أحجز أفضل الحفلات والفعاليات الترفيهية</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon green">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h3 data-i18n="feat_matches">ماتشات الدوري</h3>
+                    <p data-i18n="feat_matches_desc">أحجز جميع مباريات الدوري المصري الممتاز</p>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-container" style="margin-bottom: 28px;">
+                <div class="stat-item">
+                    <div class="stat-value">
+                        50+
+                        <i class="fas fa-calendar stat-icon"></i>
+                    </div>
+                    <div class="stat-label" data-i18n="stat_events">فعالية شهرياً</div>
+                </div>
+
+                <div class="stat-item">
+                    <div class="stat-value">
+                        10K+
+                        <i class="fas fa-users stat-icon"></i>
+                    </div>
+                    <div class="stat-label" data-i18n="stat_users">مستخدم نشط</div>
+                </div>
+
+                <div class="stat-item">
+                    <div class="stat-value">
+                        18
+                        <i class="fas fa-star stat-icon"></i>
+                    </div>
+                    <div class="stat-label" data-i18n="stat_clubs">نادي في الدوري</div>
+                </div>
+            </div>
+
+            <!-- Payment Section -->
+            <div class="card payment-card" style="margin-bottom: 20px;">
+                <div class="payment-toggle">
+                    <div class="payment-option active">
+                        <i class="fas fa-credit-card"></i>
+                        <span data-i18n="pay_visa">فيزا</span>
+                    </div>
+                    <span style="color: var(--text-gray);" data-i18n="pay_or">أو</span>
+                    <div class="payment-option">
+                        <i class="fas fa-wallet"></i>
+                        <span data-i18n="pay_wallet">أي محفظة كاش</span>
+                    </div>
+                </div>
+
+                <p class="payment-info" data-i18n="pay_info">
+                    الدفع يتم عن طريق فيزا أو أي محفظة إلكترونية (فودافون كاش - اتصالات كاش - أورانج كاش - وي كاش)
+                </p>
+
+                <div class="agree-payment">
+                    <input type="checkbox" id="agreePayment">
+                    <label for="agreePayment" data-i18n="agree_pay">أوافق على طرق الدفع المتاحة</label>
+                    <i class="fas fa-check-circle" style="color: var(--green-primary);"></i>
+                </div>
+            </div>
+
+            <!-- Next Button -->
+            <button class="btn btn-green btn-block" onclick="goToRegister()" style="margin-bottom: 16px;">
+                <i class="fas fa-arrow-right"></i>
+                <span data-i18n="btn_next">التالي</span>
+            </button>
+
+            <!-- Footer -->
+            <p class="footer-text" data-i18n="footer_pay">
+                يجب الموافقة على طرق الدفع المتاحة
+            </p>
+        </div>
+    </div>
+
+    <script>
+        const translations = {
+            ar: {
+                welcome_title: "مرحباً بك في VORTEX TICKET",
+                welcome_desc: "منصتك الأولى لحضور أهم الماتشات والحفلات في مصر. احجز تذاكرك بسهولة وتابع فريقك المفضل في الدوري المصري الممتاز.",
+                feat_easy: "حجز سهل",
+                feat_easy_desc: "أحجز تذاكرك بسهولة وأمان من خلال المنصة",
+                feat_concerts: "حفلات مميزة",
+                feat_concerts_desc: "أحجز أفضل الحفلات والفعاليات الترفيهية",
+                feat_matches: "ماتشات الدوري",
+                feat_matches_desc: "أحجز جميع مباريات الدوري المصري الممتاز",
+                stat_events: "فعالية شهرياً",
+                stat_users: "مستخدم نشط",
+                stat_clubs: "نادي في الدوري",
+                pay_visa: "فيزا",
+                pay_or: "أو",
+                pay_wallet: "أي محفظة كاش",
+                pay_info: "الدفع يتم عن طريق فيزا أو أي محفظة إلكترونية (فودافون كاش - اتصالات كاش - أورانج كاش - وي كاش)",
+                agree_pay: "أوافق على طرق الدفع المتاحة",
+                btn_next: "التالي",
+                footer_pay: "يجب الموافقة على طرق الدفع المتاحة",
+                toast_agree_first: "يجب الموافقة على طرق الدفع أولاً",
+                lang_label: "English"
+            },
+            en: {
+                welcome_title: "Welcome to VORTEX TICKET",
+                welcome_desc: "Your premier platform for attending the biggest matches and concerts in Egypt. Book your tickets easily and follow your favorite team in the Egyptian Premier League.",
+                feat_easy: "Easy Booking",
+                feat_easy_desc: "Book your tickets easily and securely through the platform",
+                feat_concerts: "Special Concerts",
+                feat_concerts_desc: "Book the best concerts and entertainment events",
+                feat_matches: "League Matches",
+                feat_matches_desc: "Book all Egyptian Premier League matches",
+                stat_events: "Events Monthly",
+                stat_users: "Active Users",
+                stat_clubs: "Clubs in League",
+                pay_visa: "Visa",
+                pay_or: "or",
+                pay_wallet: "Any Cash Wallet",
+                pay_info: "Payment is made via Visa or any e-wallet (Vodafone Cash - Etisalat Cash - Orange Cash - We Cash)",
+                agree_pay: "I agree to the available payment methods",
+                btn_next: "Next",
+                footer_pay: "You must agree to the payment methods",
+                toast_agree_first: "You must agree to payment methods first",
+                lang_label: "العربية"
+            }
+        };
+
+        let currentLang = 'ar';
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            const html = document.documentElement;
+            html.lang = currentLang;
+            html.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+            sessionStorage.setItem('vortex_lang', currentLang);
+            applyLanguage();
+        }
+
+        function applyLanguage() {
+            const t = translations[currentLang];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (t[key]) el.textContent = t[key];
+            });
+            document.getElementById('langLabel').textContent = t.lang_label;
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle('light-mode');
+            const isLight = document.body.classList.contains('light-mode');
+            sessionStorage.setItem('vortex_theme', isLight ? 'light' : 'dark');
+            const icon = document.getElementById('themeIcon');
+            if (icon) icon.className = isLight ? 'fas fa-moon' : 'fas fa-sun';
+        }
+
+        function applySavedPreferences() {
+            const savedLang = sessionStorage.getItem('vortex_lang');
+            if (savedLang && savedLang !== currentLang) {
+                currentLang = savedLang;
+                document.documentElement.lang = currentLang;
+                document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+                applyLanguage();
+            }
+            const savedTheme = sessionStorage.getItem('vortex_theme');
+            if (savedTheme === 'light') {
+                document.body.classList.add('light-mode');
+                const icon = document.getElementById('themeIcon');
+                if (icon) icon.className = 'fas fa-moon';
+            }
+        }
+
+        function goToRegister() {
+            const agree = document.getElementById('agreePayment');
+            if (!agree.checked) {
+                const msg = translations[currentLang].toast_agree_first;
+                showToast(msg, 'error');
+                return;
+            }
+            window.location.href = 'register.html';
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+                <span>${message}</span>
+            `;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.classList.add('show'), 10);
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 400);
+            }, 3000);
+        }
+
+        document.addEventListener('DOMContentLoaded', applySavedPreferences);
+    </script>
+</body>
+</html>
+
