@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VORTEX TICKET</title>
-    <link rel="stylesheet" href="static/css/style.css">
+    <title>VORTEX TICKET - منصة حجز التذاكر</title>
+    <link rel="stylesheet" href="/static/css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 <body>
@@ -27,7 +27,6 @@
                     <div class="ring"></div>
                     <div class="ring"></div>
                     <div class="ring"></div>
-                    <span class="vortex-v">V</span>
                 </div>
             </div>
 
@@ -122,8 +121,8 @@
 
             <!-- Next Button -->
             <button class="btn btn-green btn-block" onclick="goToRegister()" style="margin-bottom: 16px;">
-                <i class="fas fa-arrow-right"></i>
                 <span data-i18n="btn_next">التالي</span>
+                <i class="fas fa-arrow-left"></i>
             </button>
 
             <!-- Footer -->
@@ -232,7 +231,7 @@
                 showToast(msg, 'error');
                 return;
             }
-            window.location.href = 'register.html';
+            window.location.href = '/register';
         }
 
         function showToast(message, type = 'success') {

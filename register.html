@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>تسجيل البيانات - VORTEX TICKET</title>
-    <link rel="stylesheet" href="static/css/style.css">
+    <link rel="stylesheet" href="/static/css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 <body>
@@ -25,7 +25,6 @@
             <div class="ring"></div>
             <div class="ring"></div>
             <div class="ring"></div>
-            <span class="vortex-v">V</span>
         </div>
     </div>
 
@@ -95,14 +94,14 @@
 
             <!-- Buttons -->
             <div class="button-group" style="max-width: 400px; margin: 24px auto 0;">
-                <button class="btn btn-green" style="flex: 1;" onclick="goNext()">
-                    <i class="fas fa-chevron-right"></i>
-                    <span data-i18n="btn_next">التالي</span>
-                </button>
-                <a href="index.html" class="btn btn-gray" style="flex: 1;">
+                <a href="/" class="btn btn-gray" style="flex: 1;">
+                    <i class="fas fa-arrow-right"></i>
                     <span data-i18n="btn_back">السابق</span>
-                    <i class="fas fa-chevron-left"></i>
                 </a>
+                <button class="btn btn-green" style="flex: 1;" onclick="goNext()">
+                    <span data-i18n="btn_next">التالي</span>
+                    <i class="fas fa-arrow-left"></i>
+                </button>
             </div>
         </div>
     </div>
@@ -204,7 +203,6 @@
             }
         }
 
-        // Update card preview in real-time
         function updatePreview() {
             const t = translations[currentLang];
             const name = document.getElementById('fullName').value.trim();
@@ -215,7 +213,6 @@
             document.getElementById('previewAge').textContent = age ? age + t.age_suffix : t.default_age;
             document.getElementById('previewEmail').textContent = email || t.default_email;
 
-            // Update avatar with first letter
             const avatar = document.getElementById('previewAvatar');
             if (name) {
                 avatar.innerHTML = `<span style="font-size: 2.5rem; font-weight: 700;">${name.charAt(0).toUpperCase()}</span>`;
@@ -230,40 +227,24 @@
             const age = document.getElementById('age').value;
             const email = document.getElementById('email').value.trim();
 
-            if (!name || name.split(' ').filter(w => w.length > 0).length < 2) {
-                showToast(t.err_name, 'error');
-                return;
-            }
-            if (!age || parseInt(age) < 10) {
-                showToast(t.err_age, 'error');
-                return;
-            }
-            if (!email || !email.includes('@')) {
-                showToast(t.err_email, 'error');
-                return;
-            }
+            if (!name || name.split(' ').filter(w => w.length > 0).length < 2) { showToast(t.err_name, 'error'); return; }
+            if (!age || parseInt(age) < 10) { showToast(t.err_age, 'error'); return; }
+            if (!email || !email.includes('@')) { showToast(t.err_email, 'error'); return; }
 
-            // Save to session storage for next steps
             const userData = { name, age, email };
             sessionStorage.setItem('vortex_user', JSON.stringify(userData));
 
-            // Send to server
-            fetch('api/register', {
+            fetch('/api/register', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(userData)
             })
             .then(r => r.json())
             .then(data => {
-                if (data.success) {
-                    window.location.href = 'upload.html';
-                } else {
-                    showToast(data.message || 'حدث خطأ', 'error');
-                }
+                if (data.success) window.location.href = '/upload';
+                else showToast(data.message || 'حدث خطأ', 'error');
             })
-            .catch(() => {
-                window.location.href = 'upload.html';
-            });
+            .catch(() => window.location.href = '/upload');
         }
 
         function showToast(message, type = 'success') {
@@ -281,7 +262,6 @@
             }, 3000);
         }
 
-        // Load saved data if exists
         document.addEventListener('DOMContentLoaded', () => {
             applySavedPreferences();
             const saved = sessionStorage.getItem('vortex_user');

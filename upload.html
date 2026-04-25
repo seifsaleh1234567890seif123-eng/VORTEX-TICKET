@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>رفع المستندات - VORTEX TICKET</title>
-    <link rel="stylesheet" href="static/css/style.css">
+    <link rel="stylesheet" href="/static/css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 <body>
@@ -25,7 +25,6 @@
             <div class="ring"></div>
             <div class="ring"></div>
             <div class="ring"></div>
-            <span class="vortex-v">V</span>
         </div>
     </div>
 
@@ -139,14 +138,14 @@
 
             <!-- Buttons -->
             <div class="button-group" style="max-width: 400px; margin: 24px auto 0;">
-                <button class="btn btn-green" style="flex: 1;" onclick="goNext()">
-                    <i class="fas fa-chevron-right"></i>
-                    <span data-i18n="btn_next">التالي</span>
-                </button>
-                <a href="register.html" class="btn btn-gray" style="flex: 1;">
+                <a href="/register" class="btn btn-gray" style="flex: 1;">
+                    <i class="fas fa-arrow-right"></i>
                     <span data-i18n="btn_back">السابق</span>
-                    <i class="fas fa-chevron-left"></i>
                 </a>
+                <button class="btn btn-green" style="flex: 1;" onclick="goNext()">
+                    <span data-i18n="btn_next">التالي</span>
+                    <i class="fas fa-arrow-left"></i>
+                </button>
             </div>
         </div>
     </div>
@@ -305,7 +304,6 @@
             }
         }
 
-        // Load user data
         document.addEventListener('DOMContentLoaded', () => {
             applySavedPreferences();
             renderTeams();
@@ -313,9 +311,9 @@
             if (saved) {
                 const data = JSON.parse(saved);
                 const t = translations[currentLang];
-                document.getElementById('miniName').textContent = data.name || t.default_name || 'Name';
-                document.getElementById('miniAge').textContent = data.age ? data.age + t.age_suffix : t.default_age || 'Age';
-                document.getElementById('miniEmail').textContent = data.email || t.default_email || 'Email';
+                document.getElementById('miniName').textContent = data.name || 'Name';
+                document.getElementById('miniAge').textContent = data.age ? data.age + t.age_suffix : 'Age';
+                document.getElementById('miniEmail').textContent = data.email || 'Email';
 
                 if (data.photo) {
                     document.getElementById('miniAvatar').innerHTML = `<img src="${data.photo}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">`;
@@ -340,9 +338,7 @@
                 }
                 if (data.eventType) {
                     document.querySelectorAll('.event-type-item').forEach(item => {
-                        if (item.dataset.value === data.eventType) {
-                            selectEventType(item);
-                        }
+                        if (item.dataset.value === data.eventType) selectEventType(item);
                     });
                 }
             }
@@ -352,31 +348,24 @@
             if (input.files && input.files[0]) {
                 const file = input.files[0];
                 uploadedPhoto = file;
-
                 const reader = new FileReader();
                 reader.onload = function(e) {
-                    const preview = document.getElementById('photoPreview');
-                    preview.src = e.target.result;
-                    preview.style.display = 'block';
+                    document.getElementById('photoPreview').src = e.target.result;
+                    document.getElementById('photoPreview').style.display = 'block';
                     document.getElementById('photoName').style.display = 'block';
-
-                    const miniAvatar = document.getElementById('miniAvatar');
-                    miniAvatar.innerHTML = `<img src="${e.target.result}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">`;
+                    document.getElementById('miniAvatar').innerHTML = `<img src="${e.target.result}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">`;
 
                     const formData = new FormData();
                     formData.append('file', file);
-                    fetch('api/upload-image', {
-                        method: 'POST',
-                        body: formData
-                    })
-                    .then(r => r.json())
-                    .then(data => {
-                        if (data.success) {
-                            const userData = JSON.parse(sessionStorage.getItem('vortex_user') || '{}');
-                            userData.photo = data.url;
-                            sessionStorage.setItem('vortex_user', JSON.stringify(userData));
-                        }
-                    });
+                    fetch('/api/upload-image', { method: 'POST', body: formData })
+                        .then(r => r.json())
+                        .then(data => {
+                            if (data.success) {
+                                const userData = JSON.parse(sessionStorage.getItem('vortex_user') || '{}');
+                                userData.photo = data.url;
+                                sessionStorage.setItem('vortex_user', JSON.stringify(userData));
+                            }
+                        });
                 };
                 reader.readAsDataURL(file);
             }
@@ -386,28 +375,23 @@
             if (input.files && input.files[0]) {
                 const file = input.files[0];
                 uploadedId = file;
-
                 const reader = new FileReader();
                 reader.onload = function(e) {
-                    const preview = document.getElementById('idPreview');
-                    preview.src = e.target.result;
-                    preview.style.display = 'block';
+                    document.getElementById('idPreview').src = e.target.result;
+                    document.getElementById('idPreview').style.display = 'block';
                     document.getElementById('idName').style.display = 'block';
 
                     const formData = new FormData();
                     formData.append('file', file);
-                    fetch('api/upload-image', {
-                        method: 'POST',
-                        body: formData
-                    })
-                    .then(r => r.json())
-                    .then(data => {
-                        if (data.success) {
-                            const userData = JSON.parse(sessionStorage.getItem('vortex_user') || '{}');
-                            userData.id_card = data.url;
-                            sessionStorage.setItem('vortex_user', JSON.stringify(userData));
-                        }
-                    });
+                    fetch('/api/upload-image', { method: 'POST', body: formData })
+                        .then(r => r.json())
+                        .then(data => {
+                            if (data.success) {
+                                const userData = JSON.parse(sessionStorage.getItem('vortex_user') || '{}');
+                                userData.id_card = data.url;
+                                sessionStorage.setItem('vortex_user', JSON.stringify(userData));
+                            }
+                        });
                 };
                 reader.readAsDataURL(file);
             }
@@ -434,9 +418,7 @@
         });
 
         function selectEventType(element) {
-            document.querySelectorAll('.event-type-item').forEach(item => {
-                item.classList.remove('selected');
-            });
+            document.querySelectorAll('.event-type-item').forEach(item => item.classList.remove('selected'));
             element.classList.add('selected');
             selectedEventType = element.dataset.value;
         }
@@ -445,29 +427,17 @@
             const t = translations[currentLang];
             const favoriteTeam = document.getElementById('favoriteTeam').value;
 
-            if (!uploadedPhoto) {
-                showToast(t.err_photo, 'error');
-                return;
-            }
-            if (!uploadedId) {
-                showToast(t.err_id, 'error');
-                return;
-            }
-            if (!favoriteTeam) {
-                showToast(t.err_team, 'error');
-                return;
-            }
-            if (!selectedEventType) {
-                showToast(t.err_event, 'error');
-                return;
-            }
+            if (!uploadedPhoto) { showToast(t.err_photo, 'error'); return; }
+            if (!uploadedId) { showToast(t.err_id, 'error'); return; }
+            if (!favoriteTeam) { showToast(t.err_team, 'error'); return; }
+            if (!selectedEventType) { showToast(t.err_event, 'error'); return; }
 
             const userData = JSON.parse(sessionStorage.getItem('vortex_user') || '{}');
             userData.favoriteTeam = favoriteTeam;
             userData.eventType = selectedEventType;
             sessionStorage.setItem('vortex_user', JSON.stringify(userData));
 
-            fetch('api/update-user', {
+            fetch('/api/update-user', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
@@ -476,9 +446,7 @@
                     photo: userData.photo || '',
                     id_card: userData.id_card || ''
                 })
-            }).finally(() => {
-                window.location.href = 'password.html';
-            });
+            }).finally(() => window.location.href = '/password');
         }
 
         function showToast(message, type = 'success') {

@@ -120,18 +120,6 @@ a {
   to { transform: rotate(0deg); }
 }
 
-/* Center V letter in logo */
-.vortex-logo .vortex-v {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  font-weight: 800;
-  font-size: 1.6rem;
-  color: var(--green-primary);
-  z-index: 2;
-}
-
 /* Small logo for header */
 .logo-small {
   width: 40px;
@@ -140,10 +128,6 @@ a {
 
 .logo-small .ring {
   border-width: 2px;
-}
-
-.logo-small .vortex-v {
-  font-size: 0.9rem;
 }
 
 /* ===== Page Transitions ===== */

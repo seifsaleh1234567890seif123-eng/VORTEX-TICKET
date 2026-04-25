@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1,
+    "artist": "عمرو دياب",
+    "image": "/static/images/amr-diab.jpg",
+    "date": "2026-02-25",
+    "time": "21:00",
+    "venue": "المنطقة سي",
+    "price": 1500,
+    "category": "concert"
+  },
+  {
+    "id": 2,
+    "artist": "تامر حسني",
+    "image": "/static/images/tamer-hosny.jpg",
+    "date": "2026-03-01",
+    "time": "20:00",
+    "venue": "العلمين الجديدة",
+    "price": 1200,
+    "category": "concert"
+  },
+  {
+    "id": 3,
+    "artist": "شيرين",
+    "image": "/static/images/sherine.jpg",
+    "date": "2026-03-15",
+    "time": "22:00",
+    "venue": "دار الأوبرا",
+    "price": 1000,
+    "category": "concert"
+  },
+  {
+    "id": 4,
+    "artist": "محمد حماقي",
+    "image": "/static/images/hamaki.jpg",
+    "date": "2026-03-10",
+    "time": "21:30",
+    "venue": "ستاد القاهرة",
+    "price": 800,
+    "category": "concert"
+  }
+]
